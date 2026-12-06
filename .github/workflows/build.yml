@@ -72,7 +72,7 @@ jobs:
         run: |
           export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/.jieli/ac79-sdk"
           set -o pipefail
-          REL=""; if [ "${GITHUB_REF_TYPE}" = "tag" ]; then REL="--release ${GITHUB_REF_NAME#v}"; fi
+          REL=""; if [ "${GITHUB_REF_TYPE}" = "tag" ]; then V=${GITHUB_REF_NAME#v}; V=${V#.}; REL="--release $V"; fi
           if ! python3 fm1-base/tools/build.py . $REL 2>&1 | tee build.log; then
             # the log's errors as annotations (readable from the API without signing in)
             grep -nE "error|Error|ERROR|undefined|overflow|exceed|check|fail" build.log | head -60 > errs.txt || true
@@ -123,7 +123,7 @@ jobs:
         run: |
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
           emcc --version | head -1
-          REL=""; if [ "${GITHUB_REF_TYPE}" = "tag" ]; then REL="--release ${GITHUB_REF_NAME#v}"; fi
+          REL=""; if [ "${GITHUB_REF_TYPE}" = "tag" ]; then V=${GITHUB_REF_NAME#v}; V=${V#.}; REL="--release $V"; fi
           python3 fm1-base/tools/build.py . --web $REL
           mkdir -p _site
           cp -r build/emu _site/emu
