@@ -103,6 +103,22 @@ MIDI in from USB, the TRS jack or LINK plays the synth on any channel (channel 1
 the KICK for the sidechain). MIDI clock, START, STOP and CONTINUE drive the arp, the heart and the sidechain. Polyphonic
 pressure works as the keys' pressure.
 
+**MIDI CC** (any channel; the same scheme in every swtdr34mz FM-1 firmware: each page's K1-K4, the pages in their
+order, from CC 20 up; 0..127 spread over the knob's range):
+
+| page | K1 | K2 | K3 | K4 |
+|---|---|---|---|---|
+| MAIN | 20 | 21 | 22 | 23 |
+| SPLIT | 24 | 25 | 26 | 27 |
+| PRESSURE | 28 | 29 | 30 | 31 |
+| GLIDE | 32 | 33 | 34 | 35 |
+| PERFORM (= MAIN's) | 36 | 37 | 38 | 39 |
+| CHORD | 40 | 41 | 42 | 43 |
+| ARP | 44 | 45 | 46 | 47 |
+| HEART | 48 | 49 | 50 | 51 |
+
+**PROGRAM CHANGE** 0..n picks the preset (1 = the second, and so on). CC 120 / 123: all notes off.
+
 ## 10. The screen
 
 Eight places of a small town at night (MAPLE LANE, THE WOODS, THE LAB, ROUTE 9, THE BASEMENT, THE SKY, RADIO TOWER, THE
