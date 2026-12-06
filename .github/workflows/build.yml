@@ -43,6 +43,7 @@ jobs:
           build/host/stranger_synth_host tests/link.txt build/host
           build/host/stranger_synth_host tests/heart.txt build/host
           build/host/stranger_synth_host tests/arp.txt build/host
+          build/host/stranger_synth_host tests/midi.txt build/host
 
       - name: JieLi toolchain
         run: fm1-base/tools/get_toolchain.sh "$HOME/.jieli"

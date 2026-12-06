@@ -105,6 +105,22 @@ MIDI über USB, die TRS-Buchse oder LINK spielt den Synth auf jedem Kanal (Kanal
 die KICK für den Sidechain). MIDI Clock, START, STOP und CONTINUE steuern Arp, Herz und Sidechain. Polyphoner Druck
 wirkt wie der Tastendruck.
 
+**MIDI CC** (jeder Kanal; dasselbe Schema in jeder swtdr34mz-FM-1-Firmware: K1-K4 jeder Seite, die Seiten in ihrer
+Reihenfolge, ab CC 20; 0..127 über den Bereich des Reglers verteilt):
+
+| Seite | K1 | K2 | K3 | K4 |
+|---|---|---|---|---|
+| MAIN | 20 | 21 | 22 | 23 |
+| SPLIT | 24 | 25 | 26 | 27 |
+| PRESSURE | 28 | 29 | 30 | 31 |
+| GLIDE | 32 | 33 | 34 | 35 |
+| PERFORM (= MAIN) | 36 | 37 | 38 | 39 |
+| CHORD | 40 | 41 | 42 | 43 |
+| ARP | 44 | 45 | 46 | 47 |
+| HEART | 48 | 49 | 50 | 51 |
+
+**PROGRAM CHANGE** 0..n wählt das Preset (1 = das zweite usw.). CC 120 / 123: alle Noten aus.
+
 ## 10. Der Bildschirm
 
 Acht Orte einer Kleinstadt bei Nacht (MAPLE LANE, THE WOODS, THE LAB, ROUTE 9, THE BASEMENT, THE SKY, RADIO TOWER, THE
