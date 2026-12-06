@@ -75,6 +75,12 @@ release on a tag `v*`; the browser emulator goes to GitHub Pages.
 The sound engine is `dsp/engine.c` with `dsp/arp.c`, `dsp/perform.c` and `dsp/heart.c`; the screen is `film.c` with
 `scenes.c`; the controls and pages are `app.c`.
 
+## v0.10.0: MIDI CC
+
+Every knob from MIDI CC: each page's K1-K4 in the pages' order from CC 20 (MAIN 20-23, SPLIT 24-27 ... HEART 48-51),
+0..127 over the knob's range - the scheme all swtdr34mz FM-1 firmwares will share. PROGRAM CHANGE picks the preset.
+(Thanks eighthblackbird for the wish!)
+
 ## v0.9.0: the facelift
 
 Smoother pictures on the same 240 x 240 screen: skies without bands (dithered), soft glows round lamps, lights and the
