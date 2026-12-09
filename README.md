@@ -75,6 +75,11 @@ release on a tag `v*`; the browser emulator goes to GitHub Pages.
 The sound engine is `dsp/engine.c` with `dsp/arp.c`, `dsp/perform.c` and `dsp/heart.c`; the screen is `film.c` with
 `scenes.c`; the controls and pages are `app.c`.
 
+## v0.10.1: MIDI clock out
+
+- **MIDI CLOCK OUT**: STRANGER SYNTH now sends MIDI clock, START and STOP over USB while it sets the tempo – switch the ARP on and a second FM-1, a drum machine or your DAW plays along.
+- When a clock or START/STOP comes in from outside, STRANGER SYNTH follows it and sends nothing, so two FM-1 wired both ways never restart each other.
+
 ## v0.10.0: MIDI CC
 
 Every knob from MIDI CC: each page's K1-K4 in the pages' order from CC 20 (MAIN 20-23, SPLIT 24-27 ... HEART 48-51),
