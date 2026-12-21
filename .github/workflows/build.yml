@@ -68,11 +68,22 @@ jobs:
           echo "276579954f076886a6a7694f65dc71c034a63a2c204b76749065c0ac7b010d1b  cpu/wl82/tools/cfg_tool.bin" | sha256sum -c -
           echo "41167491bffed4651750719c973d2758adeb9021a5670d02d6a53c85ed80ea7d  cpu/wl82/tools/cfg/eq_cfg_hw.bin" | sha256sum -c -
 
+      - name: Version (a tag v1.0 ..., or a VERSION on main that has no release yet)
+        id: ver
+        run: |
+          TAG=""
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then TAG="${GITHUB_REF_NAME}"
+          elif [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/main" ] && [ -f VERSION ]; then
+            V=$(head -n1 VERSION | tr -d '[:space:]')
+            if [ -n "$V" ] && [ -z "$(git ls-remote --tags origin "refs/tags/v$V")" ]; then TAG="v$V"; fi
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - name: Firmware
         run: |
           export JIELI_TOOLCHAIN="$HOME/.jieli/toolchain" AC79_SDK="$HOME/.jieli/ac79-sdk"
           set -o pipefail
-          REL=""; if [ "${GITHUB_REF_TYPE}" = "tag" ]; then V=${GITHUB_REF_NAME#v}; V=${V#.}; REL="--release $V"; fi
+          REL=""; T="${{ steps.ver.outputs.tag }}"; if [ -n "$T" ]; then V=${T#v}; V=${V#.}; REL="--release $V"; fi
           if ! python3 fm1-base/tools/build.py . $REL 2>&1 | tee build.log; then
             # the log's errors as annotations (readable from the API without signing in)
             grep -nE "error|Error|ERROR|undefined|overflow|exceed|check|fail" build.log | head -60 > errs.txt || true
@@ -94,9 +105,11 @@ jobs:
           if-no-files-found: warn
 
       - name: Release with the .fwsc attached (on a tag v1.0, v1.1 ...)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.ver.outputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: |
             build/*.fwsc
             build/firmware.json
