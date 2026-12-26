@@ -32,7 +32,7 @@ as any FM-1 firmware. Unofficial: not made or supported by M-VAVE; at your own r
 - **HEART**: a heartbeat as the groove, SINGLE, DOUBLE (lub-dub), SLOW, RACING, from an analogue kick to a real
   heart's muffled thump.
 - **PERFORM**: TAPE STOP, VHS, REWIND, GATED reverb, ECHO throw, LIGHTS OUT, WALKIE, RISER, from the keys while FX is
-  held; TAPE STOP on PLAY.
+  held; TAPE STOP while PLAY is held.
 - **LINK**: the USB port plays host to a second FM-1 with SIX MACHINES (its clock and kick drive the arp, the heart
   and the sidechain), or to a USB-MIDI controller.
 - **The screen**: a small town at night, eight places cut like a worn video tape (a street, the woods, the lab, a
@@ -46,7 +46,7 @@ as any FM-1 firmware. Unofficial: not made or supported by M-VAVE; at your own r
 | --- | --- |
 | K1..K4 | SHAPE, DRIFT, SPACE, FILTER (on a page: the page's four) |
 | SELECT / ALGORITHM / PRESET | TONE / SIZE / the preset (SELECT on the ARP page: the tempo) |
-| PLAY | TAPE STOP (again: it spins back up) |
+| PLAY | TAPE STOP while held (let go: it spins back up) |
 | REC | HOLD (every note stays); held 1 s: all notes off |
 | SEQ | LOW HOLD |
 | ARP | the arpeggiator; held 1 s: EPIC (fifth and octave); on the ARP page: which hand |
@@ -74,6 +74,9 @@ release on a tag `v*`; the browser emulator goes to GitHub Pages.
 
 The sound engine is `dsp/engine.c` with `dsp/arp.c`, `dsp/perform.c` and `dsp/heart.c`; the screen is `film.c` with
 `scenes.c`; the controls and pages are `app.c`.
+
+## v1.1: TAPE STOP while PLAY is held
+- PLAY now stops the tape while it is held and spins it back up when you let go. A short tap does nothing, so a host's transport (a VST wrapper that presses PLAY when the DAW starts) no longer stops the sound.
 
 ## v0.10.1: MIDI clock out
 

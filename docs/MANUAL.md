@@ -82,7 +82,7 @@ RATE at HEART it drives it. The picture pulses red with it.
 
 ## 7. Performance
 
-- **PLAY**: TAPE STOP, the tape slows to a stop; again: it spins back up.
+- **PLAY** (held): TAPE STOP, the tape slows to a stop; let go: it spins back up.
 - **FX held + one of the lowest eight white keys** switches an effect; while FX is held, the keys of the effects that
   are on light up. FX tapped shows the PERFORM page (the keys play as always there; the knobs are the macros):
   TAPE STOP · VHS (wow, flutter, the highs gone, hiss) · REWIND (once) · GATED reverb · ECHO throw · LIGHTS OUT (all

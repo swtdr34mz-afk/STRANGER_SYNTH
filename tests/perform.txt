@@ -96,9 +96,13 @@ wait 500
 key 14 up
 release FX
 shot perform.png
-# PLAY: TAPE STOP
+# PLAY held: TAPE STOP; let go: it spins up. A tap (a host's transport through a wrapper) does nothing
 tap PLAY
+wait 400
+expect fx 10
+press PLAY
+wait 400
 expect fx 11
+release PLAY
 wait 600
-tap PLAY
 expect fx 10

@@ -13,7 +13,7 @@
  *   GLO             the PRESSURE page (again: MAIN)       HOME  MAIN; held 1 s: the preset's knobs as they came
  *   PRESET          the preset (each keeps its own knobs)
  *   SELECT          TONE              ALGORITHM  SIZE (chorus, width, room: bigger)
- *   PLAY            TAPE STOP (again: it spins back up)
+ *   PLAY            TAPE STOP while held (let go: it spins back up)
  *   REC             HOLD: every note stays (a key with no key down on its side starts a new chord); held 1 s: all off
  *   FX              the PERFORM page; FX held + one of the lowest eight white keys: an effect on / off (lit while held)
  *   SEQ             LOW HOLD: the low split's notes stay (a new low note replaces them); the right hand plays free
@@ -332,6 +332,8 @@ static struct {
     uint32_t rec_t, home_t, sel_t, arp_t, fx_t, rew_t;
     uint8_t fx_used;
     uint32_t fx;                         /* PERFORM: the effects on (FX_*) */
+    uint32_t play_t;                     /* PLAY went down (0: not held); held 0.25 s the tape stops */
+    uint8_t play_on;                     /* the tape stopped by PLAY: letting go spins it up */
     uint8_t link;                        /* LINK: the USB port plays host */
     uint8_t arp_auto;                    /* the arp was switched on by a preset */
     uint8_t split_auto;                  /* the split too */
@@ -1485,8 +1487,8 @@ static void input(void)
             ui.redraw = ui.head_redraw = 1;
             continue;
         }
-        if (k == B_PLAY) {               /* PLAY: TAPE STOP (again: it spins back up) */
-            fx_toggle(FX_TAPESTOP);
+        if (k == B_PLAY) {               /* PLAY: held, TAPE STOP (a host's transport taps it: nothing) */
+            ui.play_t = now | 1u;
         } else if (k == B_SEQ) {
             ui.lowhold = (uint8_t)!ui.lowhold;
             if (ui.lowhold && !set.split_oct) {   /* LOW HOLD needs the split: on, an octave down */
@@ -1639,6 +1641,18 @@ static void input(void)
     }
     if ((e = plat_enc(EN_PRESET)) != 0)
         preset_load(e > 0 ? 1 : -1);
+    if (btn >> B_PLAY & 1u) {            /* PLAY held long enough: the tape stops (a tap from a host's transport doesn't) */
+        if (ui.play_t && !ui.play_on && now - ui.play_t >= 250u) {
+            ui.play_on = 1;
+            if (!(ui.fx >> FX_TAPESTOP & 1u))
+                fx_toggle(FX_TAPESTOP);
+        }
+    } else {
+        if (ui.play_on && (ui.fx >> FX_TAPESTOP & 1u))
+            fx_toggle(FX_TAPESTOP);      /* let go: it spins back up */
+        ui.play_t = 0;
+        ui.play_on = 0;
+    }
     if (btn != ui.btn)
         ui.redraw = 1;
     ui.btn = btn;
