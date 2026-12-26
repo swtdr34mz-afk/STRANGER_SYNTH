@@ -84,7 +84,7 @@ nicht geduckt; mit SC RATE auf HEART steuert es ihn. Das Bild pulsiert rot mit.
 
 ## 7. Performance
 
-- **PLAY**: TAPE STOP, das Band bremst bis zum Stillstand; nochmal: es läuft wieder an.
+- **PLAY** (halten): TAPE STOP, das Band bremst bis zum Stillstand; loslassen: es läuft wieder an.
 - **FX halten + eine der acht untersten weißen Tasten** schaltet einen Effekt; solange FX gehalten wird, leuchten die
   Tasten der aktiven Effekte. FX antippen zeigt die PERFORM-Seite (die Tasten spielen dort ganz normal, die Regler sind
   die Makros): TAPE STOP · VHS (Leiern, Flattern, Höhen weg, Rauschen) · REWIND (einmal) · GATED Hall · ECHO-Wurf ·
